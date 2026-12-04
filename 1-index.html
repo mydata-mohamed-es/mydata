@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بياناتي</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1020"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0f172a;color:#e2e8f0}
+header{position:sticky;top:0;background:#0f172a;padding:12px;z-index:5;border-bottom:1px solid #1e293b}
+h1{margin:0 0 8px;font-size:20px}
+input,textarea,select,button{font:inherit;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;padding:10px;width:100%}
+button{cursor:pointer;background:#2563eb;border:0;width:auto;padding:10px 14px}button.g{background:#334155}button.r{background:#b91c1c}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px}.chips button{background:#1e293b;white-space:nowrap;padding:6px 12px}.chips button.on{background:#2563eb}
+main{padding:12px;padding-bottom:12px}
+.card{background:#1e293b;border-radius:14px;padding:12px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:16px}.meta{font-size:12px;color:#94a3b8;margin-bottom:6px}
+.body{white-space:pre-wrap;word-break:break-word}.row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+a{color:#7dd3fc}
+#fab{position:fixed;bottom:18px;left:18px;width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 4px 12px #0008}
+#ed{position:fixed;inset:0;background:#0f172af2;padding:14px;overflow:auto;display:none;z-index:9}
+#ed label{display:block;margin:10px 0 4px;font-size:13px;color:#94a3b8}
+.empty{text-align:center;color:#64748b;margin-top:40px}
+
+body{background:radial-gradient(circle at 20% 10%,#3b82f6 0,transparent 40%),radial-gradient(circle at 85% 60%,#a855f7 0,transparent 45%),radial-gradient(circle at 30% 95%,#06b6d4 0,transparent 40%),#0b1020;background-attachment:fixed}
+header{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+input,textarea,select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+button{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+button.g{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.05))}
+button.r{background:linear-gradient(180deg,rgba(248,113,113,.7),rgba(185,28,28,.5))}
+nav.chips{gap:4px;position:fixed;bottom:12px;left:88px;right:12px;margin:0;padding:8px;border-radius:22px;z-index:6;background:rgba(255,255,255,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.3);box-shadow:0 12px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);perspective:600px}
+nav.chips button{flex:1;font-size:13px;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.06));padding:8px 4px;box-shadow:0 4px 0 rgba(0,0,0,.35),0 6px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);transform:rotateX(12deg)}
+nav.chips button.on{background:linear-gradient(180deg,rgba(96,165,250,.95),rgba(37,99,235,.6));transform:rotateX(0) translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35),0 0 16px rgba(96,165,250,.8),inset 0 2px 6px rgba(0,0,0,.3)}
+#fab{bottom:14px;background:linear-gradient(180deg,rgba(96,165,250,.95),rgba(37,99,235,.6));width:58px;height:58px}
+#ed{background:rgba(11,16,32,.65);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+</style></head><body>
+<header><h1>📒 بياناتي</h1>
+<input id="q" type="search" placeholder="ابحث في كل حاجة...">
+</header>
+<main id="list"></main>
+<nav id="chips" class="chips"></nav>
+<button id="fab" onclick="openEd()">+</button>
+<div id="ed">
+<h2 id="edt">إضافة</h2>
+<label>النوع</label><select id="type"><option value="note">ملاحظة</option><option value="number">رقم</option><option value="link">رابط</option><option value="file">ملف / صورة</option></select>
+<label>العنوان</label><input id="title">
+<label>المحتوى</label><textarea id="content" rows="6"></textarea>
+<div id="fwrap" style="display:none"><label>الملف (بيتحفظ جوه التطبيق)</label><input id="file" type="file"></div>
+<label>وسوم (مفصولة بفاصلة)</label><input id="tags">
+<div class="row" style="margin-top:16px"><button onclick="save()">حفظ</button><button class="g" onclick="closeEd()">إلغاء</button></div>
+</div>
+<div style="padding:12px;padding-bottom:130px" class="row">
+<button class="g" onclick="exp()">نسخة احتياطية (تصدير)</button>
+<button class="g" onclick="document.getElementById('imp').click()">استرجاع (استيراد)</button>
+<input id="imp" type="file" accept=".json" style="display:none" onchange="imp(this)">
+</div>
+<script>
+const TL={note:'ملاحظة',number:'رقم',link:'رابط',file:'ملف'};
+let db,items=[],cur='all',editId=null;
+const $=id=>document.getElementById(id);
+const req=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function init(){
+ const o=indexedDB.open('mydata',1);o.onupgradeneeded=()=>o.result.createObjectStore('items',{keyPath:'id'});
+ db=await req(o);await load();
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+}
+const st=m=>db.transaction('items',m).objectStore('items');
+async function load(){items=await req(st('readonly').getAll());items.sort((a,b)=>b.ts-a.ts);render()}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function linkify(s){return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank">$1</a>')}
+function render(){
+ const q=$('q').value.trim().toLowerCase();
+ $('chips').innerHTML=['all','note','number','link','file'].map(t=>`<button class="${cur==t?'on':''}" onclick="cur='${t}';render()">${t=='all'?'الكل':TL[t]}</button>`).join('');
+ const r=items.filter(i=>(cur=='all'||i.type==cur)&&(!q||[i.title,i.content,i.tags,i.fname].join(' ').toLowerCase().includes(q)));
+ $('list').innerHTML=r.length?r.map(i=>`<div class="card"><h3>${esc(i.title)||'(بدون عنوان)'}</h3>
+ <div class="meta">${TL[i.type]} · ${new Date(i.ts).toLocaleDateString('ar-EG')}${i.tags?' · #'+esc(i.tags).split(',').map(x=>x.trim()).filter(Boolean).join(' #'):''}</div>
+ <div class="body">${linkify(i.content)}</div>
+ ${i.blob?`<div class="row"><button class="g" onclick="openFile('${i.id}')">فتح ${esc(i.fname)}</button></div>`:''}
+ <div class="row">${i.type=='number'||i.type=='note'?`<button class="g" onclick="cp('${i.id}')">نسخ</button>`:''}<button class="g" onclick="openEd('${i.id}')">تعديل</button><button class="r" onclick="del('${i.id}')">حذف</button></div></div>`).join(''):'<div class="empty">مفيش بيانات. دوس + عشان تضيف.</div>';
+}
+$('q').oninput=render;
+$('type').onchange=()=>{$('fwrap').style.display=$('type').value=='file'?'block':'none'};
+function openEd(id){editId=id||null;const i=items.find(x=>x.id==id)||{type:'note'};
+ $('edt').textContent=id?'تعديل':'إضافة';$('type').value=i.type;$('title').value=i.title||'';$('content').value=i.content||'';$('tags').value=i.tags||'';$('file').value='';
+ $('fwrap').style.display=i.type=='file'?'block':'none';$('ed').style.display='block'}
+function closeEd(){$('ed').style.display='none'}
+async function save(){
+ const old=items.find(x=>x.id==editId)||{};
+ const i={...old,id:editId||String(Date.now())+Math.random().toString(36).slice(2,6),type:$('type').value,title:$('title').value.trim(),content:$('content').value,tags:$('tags').value,ts:Date.now()};
+ const f=$('file').files[0];if(f){i.blob=f;i.fname=f.name}
+ if(!i.title&&!i.content&&!i.blob)return;
+ await req(st('readwrite').put(i));closeEd();load()}
+async function del(id){if(!confirm('تمسح؟'))return;await req(st('readwrite').delete(id));load()}
+function cp(id){const i=items.find(x=>x.id==id);navigator.clipboard&&navigator.clipboard.writeText(i.content).then(()=>alert('اتنسخ'))}
+function openFile(id){const i=items.find(x=>x.id==id);window.open(URL.createObjectURL(i.blob))}
+function b64(b){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
+async function exp(){const out=[];for(const i of items){const c={...i};if(i.blob){c.blob=await b64(i.blob)}out.push(c)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));a.download='mydata-backup.json';a.click()}
+async function imp(el){const f=el.files[0];if(!f)return;const arr=JSON.parse(await f.text());
+ for(const c of arr){if(c.blob)c.blob=await (await fetch(c.blob)).blob();await req(st('readwrite').put(c))}load();alert('تم الاسترجاع')}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+init();
+</script></body></html>
